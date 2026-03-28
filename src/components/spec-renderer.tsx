@@ -1,7 +1,8 @@
 "use client";
 
-import { Renderer, JSONUIProvider } from "@json-render/react";
+import { Renderer, JSONUIProvider, type ReactSpec } from "@json-render/react";
 import { registry } from "@/lib/registry";
+import { actionHandlers } from "@/lib/actions";
 import type { ReactNode } from "react";
 
 interface SpecRendererProps {
@@ -15,46 +16,42 @@ export function SpecRenderer({ spec, loading, emptyMessage = "Generated UI will 
     return (
       <div className="flex items-center justify-center h-full min-h-[200px] text-[var(--muted-foreground)] text-sm">
         {loading ? (
-          <div className="flex items-center gap-2">
-            <div className="h-4 w-4 border-2 border-[var(--primary)] border-t-transparent rounded-full animate-spin" />
-            Generating UI...
+          <div className="flex flex-col items-center gap-3">
+            <div className="flex gap-1.5">
+              <div className="h-2 w-2 rounded-full bg-[var(--primary)] animate-bounce-dot" />
+              <div className="h-2 w-2 rounded-full bg-[var(--primary)] animate-bounce-dot delay-150" />
+              <div className="h-2 w-2 rounded-full bg-[var(--primary)] animate-bounce-dot delay-300" />
+            </div>
+            <span className="text-xs text-[var(--muted-foreground)]">Generating UI...</span>
           </div>
         ) : (
-          emptyMessage
+          <div className="flex flex-col items-center gap-2 opacity-60">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M3 9h18" />
+              <path d="M9 21V9" />
+            </svg>
+            <span>{emptyMessage}</span>
+          </div>
         )}
       </div>
     );
   }
 
   return (
-    <JSONUIProvider
-      registry={registry}
-      initialState={spec.state}
-      handlers={{
-        submit_form: async (params) => {
-          console.log("Form submitted:", params);
-          alert("Form submitted! Check console.");
-        },
-        export_data: async (params) => {
-          console.log("Export:", params);
-          alert("Export requested!");
-        },
-        navigate: async (params) => {
-          console.log("Navigate:", params);
-        },
-        show_details: async (params) => {
-          console.log("Details:", params);
-          alert(`Details: ${JSON.stringify(params, null, 2)}`);
-        },
-      }}
-    >
-      <Renderer
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        spec={spec as any}
+    <div className="animate-fade-in-fast">
+      <JSONUIProvider
         registry={registry}
-        loading={loading}
-      />
-    </JSONUIProvider>
+        initialState={spec.state}
+        handlers={actionHandlers}
+      >
+        <Renderer
+          spec={spec as ReactSpec<typeof import("@/lib/catalog").catalog>}
+          registry={registry}
+          loading={loading}
+        />
+      </JSONUIProvider>
+    </div>
   );
 }
 
@@ -66,13 +63,13 @@ export function SpecCard({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+    <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shadow-[var(--shadow-sm)]">
       {title && (
-        <div className="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--secondary)]">
+        <div className="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--secondary)]/50">
           <h3 className="text-sm font-medium">{title}</h3>
         </div>
       )}
-      <div className="p-4">{children}</div>
+      <div className="p-5">{children}</div>
     </div>
   );
 }

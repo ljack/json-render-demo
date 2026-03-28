@@ -9,17 +9,17 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@ai-sdk/openai": "latest",
-    "@json-render/core": "latest",
-    "@json-render/react": "latest",
-    "@json-render/shadcn": "latest",
-    "ai": "latest",
-    "clsx": "latest",
-    "lucide-react": "latest",
-    "next": "^15",
-    "react": "^19",
-    "react-dom": "^19",
-    "tailwind-merge": "latest",
+    "@ai-sdk/openai": "^3.0.48",
+    "@json-render/core": "^0.16.0",
+    "@json-render/react": "^0.16.0",
+    "@json-render/shadcn": "^0.16.0",
+    "ai": "^6.0.141",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.7.0",
+    "next": "^15.5.14",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwind-merge": "^3.5.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
